@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  background: #04161b;
+  color: #f3e7d3;
+  font-family: 'Avenir Next', Avenir, 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+main,
+.stage,
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+main {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.stage {
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+/* The stage handles all input, so both canvases always agree. */
+.layer,
+.layer * {
+  pointer-events: none !important;
+}
+
+.glsl {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.tsl {
+  clip-path: inset(0 0 0 var(--split));
+}
+
+.divider {
+  position: absolute;
+  inset-block: 0;
+  left: clamp(12px, var(--split), calc(100% - 12px));
+  width: 32px;
+  translate: -50%;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 1px;
+  background: #f3e7d3;
+  opacity: 0.35;
+}
+
+.divider::after {
+  content: '';
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 6px;
+  height: 44px;
+  border-radius: 3px;
+  translate: -50%;
+  background: #f3e7d3;
+}
+
+.divider:hover::before,
+.divider:focus-visible::before {
+  opacity: 1;
+}
+
+.divider:focus-visible::after,
+.label:focus-visible {
+  outline: 2px solid #ffdf9e;
+  outline-offset: 4px;
+}
+
+.label {
+  position: absolute;
+  bottom: 24px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.label small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.left {
+  left: 28px;
+  text-align: left;
+}
+
+.right {
+  right: 28px;
+  text-align: right;
+}
