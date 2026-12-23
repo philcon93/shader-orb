@@ -102,3 +102,7 @@ Very nearly. With time frozen, screenshots of the two differed by an average of
 The shaders matched first time, but the bloom did not: `UnrealBloomPass`
 multiplies its strength by 3 internally and `BloomNode` does not.
 `TslScene.tsx` makes up the difference.
+
+## License
+
+[MIT](LICENSE)
