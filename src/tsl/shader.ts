@@ -39,6 +39,16 @@ import { NOISE_SIZE, RIPPLES, STEPS, colors, createNoiseTexture, ripples, values
 type Float = Node<'float'>
 type Vec2 = Node<'vec2'>
 type Vec3 = Node<'vec3'>
+type Vec4 = Node<'vec4'>
+
+/** TSL colour uniforms are vec3 nodes at runtime; the published types disagree. */
+function shaderVec3(node: object): Vec3 {
+  return node as Vec3
+}
+
+function shaderVec4(node: object): Vec4 {
+  return node as Vec4
+}
 
 export function createShader() {
   const noiseTexture = createNoiseTexture()
@@ -53,9 +63,9 @@ export function createShader() {
     iridescence: uniform(values.iridescence),
   }
   // The types keep colors and vec3s apart; the shader does not.
-  const outer = uniform(colors.outer) as unknown as Vec3
-  const inner = uniform(colors.inner) as unknown as Vec3
-  const core = uniform(colors.core) as unknown as Vec3
+  const outer = shaderVec3(uniform(colors.outer))
+  const inner = shaderVec3(uniform(colors.inner))
+  const core = shaderVec3(uniform(colors.core))
   const rippleArray = uniformArray<'vec4'>(ripples, 'vec4')
 
   // Value noise: smooth the lattice fraction, let the texture unit interpolate.
@@ -110,7 +120,7 @@ export function createShader() {
   const rippleNormal = Fn(([n]: [Vec3]) => {
     const offset = vec3(0).toVar()
     Loop(RIPPLES, ({ i }) => {
-      const ripple = rippleArray.element(i) as unknown as Node<'vec4'>
+      const ripple = shaderVec4(rippleArray.element(i))
       const away = n.sub(ripple.xyz)
       const age = u.time.sub(ripple.w)
       const dist = length(away)

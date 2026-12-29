@@ -1,0 +1,12 @@
+{
+  "baseUrl": "http://127.0.0.1:5173",
+  "outDir": "screenshots",
+  "timeoutMs": 120000,
+  "playwrightPackage": "playwright",
+  "startCommand": ["pnpm", "dev", "--host", "127.0.0.1", "--port", "5173", "--strictPort"],
+  "routes": ["/"],
+  "viewports": [
+    { "name": "desktop", "width": 1280, "height": 800 },
+    { "name": "mobile", "width": 390, "height": 844 }
+  ]
+}
