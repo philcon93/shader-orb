@@ -27,6 +27,8 @@ it('builds a seeded 64³ noise volume', () => {
 
   const a = first.image.data as Uint8Array
   const b = second.image.data as Uint8Array
+  expect(a).toHaveLength(shared.NOISE_SIZE ** 3)
+  expect(first.unpackAlignment).toBe(1)
   expect(Array.from(a.slice(0, 16))).toEqual(Array.from(b.slice(0, 16)))
 
   first.dispose()
@@ -45,7 +47,9 @@ it('starts with the orb defaults both shaders read', () => {
   expect(`#${shared.colors.inner.getHexString()}`).toBe('#ff4f2e')
   expect(`#${shared.colors.core.getHexString()}`).toBe('#ffdf9e')
   expect(shared.ripples).toHaveLength(shared.RIPPLES)
-  expect(shared.ripples.every((ripple) => ripple.w === -100)).toBe(true)
+  expect(shared.ripples.every((ripple) => ripple.x === 0 && ripple.y === 1 && ripple.z === 0 && ripple.w === -100)).toBe(
+    true,
+  )
 })
 
 it('keeps the shader constants laptop-friendly', () => {
