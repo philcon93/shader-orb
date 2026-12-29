@@ -87,14 +87,12 @@ function sendPointer(target: HTMLElement, type: string, clientX: number, clientY
   )
 }
 
-async function clickOrb() {
+function clickOrb() {
   const stage = stageElement()
   const rect = stage.getBoundingClientRect()
   // The divider sits on the midline, so click the GLSL half of the orb.
-  await page.elementLocator(stage).click({
-    force: true,
-    position: { x: Math.round(rect.width * 0.35), y: Math.round(rect.height * 0.5) },
-  })
+  // A live WebGL canvas never settles for Playwright's click, so send one pointerdown.
+  sendPointer(stage, 'pointerdown', rect.left + rect.width * 0.35, rect.top + rect.height * 0.5)
 }
 
 function rectsDisjoint(a: DOMRect, b: DOMRect) {
@@ -190,7 +188,7 @@ it('moves the divider with the GLSL and TSL buttons and arrow keys', async () =>
 
 it('stores a ripple when the orb is clicked', async () => {
   await mountApp()
-  await clickOrb()
+  clickOrb()
   await expect.poll(() => ripples.some((ripple) => ripple.w > -100)).toBe(true)
 })
 
