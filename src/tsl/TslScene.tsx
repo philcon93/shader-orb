@@ -50,8 +50,12 @@ function Orb() {
   )
 }
 
+function webgpuRenderer(gl: object): WebGPURenderer {
+  return gl as WebGPURenderer
+}
+
 function Effects() {
-  const gl = useThree((state) => state.gl) as unknown as WebGPURenderer
+  const gl = webgpuRenderer(useThree((state) => state.gl))
   const scene = useThree((state) => state.scene)
 
   const { pipeline, glow } = useMemo(() => {

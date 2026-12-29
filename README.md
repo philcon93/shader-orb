@@ -13,6 +13,14 @@ pnpm install
 pnpm dev
 ```
 
+```sh
+pnpm check           # lint, typecheck, tests and build
+pnpm test            # unit and browser tests
+pnpm screenshots     # 1280×800 and 390×844
+```
+
+Lint configs, the author hook and CI come from [philcon93/dev-config](https://github.com/philcon93/dev-config).
+
 - Drag the divider to compare. Click **GLSL** or **TSL** to see only that one.
 - Drag anywhere else to orbit, and scroll to zoom.
 - Move over the orb or click it to send ripples across the glass.

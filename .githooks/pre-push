@@ -1,0 +1,13 @@
+#!/bin/sh
+# Reject pushes that include commits whose author email is not allowed.
+set -eu
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+if [ -x "$ROOT/node_modules/.bin/guardrails" ]; then
+  exec "$ROOT/node_modules/.bin/guardrails" check-authors --pre-push
+fi
+if command -v guardrails >/dev/null 2>&1; then
+  exec guardrails check-authors --pre-push
+fi
+echo "guardrails CLI not found. Install @philcon93/guardrails and re-run install-hooks." >&2
+exit 1
