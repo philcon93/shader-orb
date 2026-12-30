@@ -91,7 +91,11 @@ async function capture(config) {
   const outDir = join(ROOT, config.outDir ?? "screenshots");
   mkdirSync(outDir, { recursive: true });
 
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  // Optional: point at a local Chromium when Google Chrome isn't installed.
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
+  const browser = await chromium.launch(
+    executablePath ? { executablePath, headless: true } : { channel: "chrome", headless: true },
+  );
   try {
     const page = await browser.newPage();
     await page.goto(config.baseUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
