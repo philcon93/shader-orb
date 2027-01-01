@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   checks:
-    uses: philcon93/dev-config/.github/workflows/checks.yml@v0.1.4
+    uses: philcon93/dev-config/.github/workflows/checks.yml@v0.1.5
 
   release:
     needs: [checks]
@@ -20,7 +20,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: philcon93/dev-config/.github/workflows/changesets.yml@v0.1.4
+    uses: philcon93/dev-config/.github/workflows/changesets.yml@v0.1.5
     with:
       version-file: package.json
       changelog-file: CHANGELOG.md
