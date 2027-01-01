@@ -1,0 +1,75 @@
+name: Manual preview
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, edited, closed]
+
+permissions: {}
+
+concurrency:
+  group: preview-${{ github.event.number }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' ||
+       (github.event.sender.id == github.event.repository.owner.id &&
+        github.run_attempt == 1 && github.event.changes.body != null))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Never check out or execute PR code in this privileged workflow.
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const { action, changes, number, pull_request: event } = context.payload
+            const repo = context.repo
+            const pr = { ...repo, pull_number: number }
+            const prefix = 'heads/manual-preview/pr-' + number + '/'
+            const { data: live } = await github.rest.pulls.get(pr)
+            if (action === 'closed') {
+              if (live.state !== 'closed') return
+              const refs = await github.paginate(github.rest.git.listMatchingRefs, { ...repo, ref: prefix })
+              for (const { ref, object } of refs) {
+                if (ref === 'refs/' + prefix + object.sha) {
+                  await github.rest.git.deleteRef({ ...repo, ref: prefix + object.sha })
+                }
+              }
+              return
+            }
+
+            if (live.state !== 'open' || live.base.ref !== 'main' ||
+                live.head.repo?.id !== context.payload.repository.id ||
+                live.body !== event.body) return
+
+            const line = '- [ ] Deploy latest commit to Vercel Preview'
+            const checked = /^- \[[xX]\] Deploy latest commit to Vercel Preview[ \t]*$/m
+            const body = live.body || ''
+            if (action === 'opened') {
+              if (!body.includes(line) && !checked.test(body)) {
+                await github.rest.pulls.update({ ...pr, body: line + '\n\n' + body })
+              }
+              return
+            }
+
+            if (!checked.test(body) || checked.test(changes.body.from || '')) return
+            await github.rest.pulls.update({ ...pr, body: body.replace(checked, line) })
+            const sha = live.head.sha
+            if (sha !== event.head.sha) {
+              core.setFailed('PR changed after approval. Review the new commit and tick again.')
+              return
+            }
+            const ref = prefix + sha
+            const { data: existing } = await github.rest.git.listMatchingRefs({ ...repo, ref })
+            if (existing.some(item => item.ref === 'refs/' + ref)) {
+              core.notice('Preview already requested for ' + sha)
+              return
+            }
+            await github.rest.git.createRef({ ...repo, ref: 'refs/' + ref, sha })
+            core.notice('Requested a Vercel preview for ' + sha)
