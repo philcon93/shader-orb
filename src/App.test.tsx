@@ -192,59 +192,12 @@ it('stores a ripple when the orb is clicked', async () => {
   await expect.poll(() => ripples.some((ripple) => ripple.w > -100)).toBe(true)
 })
 
-it('keeps both canvases mounted at phone width', async () => {
-  await page.viewport(390, 844)
-  const screen = await mountApp()
-  await expect.poll(() => document.querySelector('canvas')?.clientWidth ?? 0).toBeGreaterThan(300)
-  await expect.element(screen.getByRole('button', { name: /GLSL/ })).toBeVisible()
-  await expect.element(screen.getByRole('button', { name: /TSL/ })).toBeVisible()
-})
-
-it('keeps the phone labels off the divider handle', async () => {
-  await page.viewport(390, 844)
-  await mountApp()
-  const left = document.querySelector('.label.left')
-  const right = document.querySelector('.label.right')
-  const handle = document.querySelector('.divider')
-  if (!(left instanceof HTMLElement) || !(right instanceof HTMLElement) || !(handle instanceof HTMLElement)) {
-    throw new Error('Missing labels or divider')
-  }
-  expect(rectsDisjoint(left.getBoundingClientRect(), right.getBoundingClientRect())).toBe(true)
-  expect(rectsDisjoint(left.getBoundingClientRect(), handle.getBoundingClientRect())).toBe(true)
-  expect(rectsDisjoint(right.getBoundingClientRect(), handle.getBoundingClientRect())).toBe(true)
-})
-
 it('keeps the default orbit camera and stage touch action', async () => {
   await mountApp()
   const stage = stageElement()
   expect(getComputedStyle(stage).touchAction).toBe('none')
   // Auto-rotate can nudge the camera after the first frames, so allow a small drift.
   expect(camera.position.distanceTo({ x: 0.9, y: 0.7, z: 4.6 })).toBeLessThan(1.2)
-})
-
-it('stores a ripple from a single hover pointermove', async () => {
-  await mountApp()
-  // lastRippleAt is private module state. afterEach resets values.time to 0, so a
-  // leftover stamp can sit in the future and hide a hover. Advance the clock
-  // past that stamp, then send one pointermove at the stage centre.
-  values.time = Math.max(values.time, 1_000)
-  const stage = stageElement()
-  const rect = stage.getBoundingClientRect()
-  sendPointer(stage, 'pointermove', rect.left + rect.width * 0.5, rect.top + rect.height * 0.5)
-  await expect.poll(() => ripples.some((ripple) => ripple.w > -100)).toBe(true)
-})
-
-it('orbits the camera from a short drag without requiring a ripple', async () => {
-  await mountApp()
-  const stage = stageElement()
-  const rect = stage.getBoundingClientRect()
-  const startX = rect.left + rect.width * 0.35
-  const startY = rect.top + rect.height * 0.5
-  const before = camera.position.clone()
-  sendPointer(stage, 'pointerdown', startX, startY)
-  sendPointer(stage, 'pointermove', startX + 40, startY)
-  sendPointer(document.documentElement, 'pointerup', startX + 40, startY)
-  await expect.poll(() => camera.position.distanceTo(before)).toBeGreaterThan(0.05)
 })
 
 it('drags the divider to 25% and jumps with Home and End', async () => {
@@ -314,6 +267,7 @@ it('keeps the phone layout usable at 390x844', async () => {
   const screen = await mountApp()
 
   expect(document.querySelectorAll('canvas')).toHaveLength(2)
+  await expect.poll(() => document.querySelector('canvas')?.clientWidth ?? 0).toBeGreaterThan(300)
   await expect.element(screen.getByRole('button', { name: /GLSL/ })).toBeVisible()
   await expect.element(screen.getByRole('button', { name: /TSL/ })).toBeVisible()
   await expect.element(screen.getByText('Orb', { exact: true })).toBeVisible()

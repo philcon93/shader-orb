@@ -78,19 +78,7 @@ const orb = new Sphere(new Vector3(), 1)
 const raycaster = new Raycaster()
 const pointer = new Vector2()
 const hit = new Vector3()
-const lastHit = new Vector3(9, 9, 9)
-let lastRippleAt = -100
 let nextRipple = 0
-
-function touchOrb(ray: Ray, force: boolean) {
-  if (!ray.intersectSphere(orb, hit)) return
-  const tooSoon = values.time - lastRippleAt < 0.22 || hit.distanceTo(lastHit) < 0.25
-  if (tooSoon && !force) return
-  ripples[nextRipple].set(hit.x, hit.y, hit.z, values.time)
-  nextRipple = (nextRipple + 1) % RIPPLES
-  lastRippleAt = values.time
-  lastHit.copy(hit)
-}
 
 /** Hooks orbiting and ripples up to one element that covers both canvases. */
 export function attachInput(element: HTMLElement) {
@@ -101,6 +89,20 @@ export function attachInput(element: HTMLElement) {
   controls.maxDistance = 9
   controls.autoRotate = !reducedMotion
   controls.autoRotateSpeed = 0.6
+
+  // Ripple throttling belongs to this input attachment, not to the previous mount.
+  const lastHit = new Vector3(9, 9, 9)
+  let lastRippleAt = -100
+
+  function touchOrb(ray: Ray, force: boolean) {
+    if (!ray.intersectSphere(orb, hit)) return
+    const tooSoon = values.time - lastRippleAt < 0.22 || hit.distanceTo(lastHit) < 0.25
+    if (tooSoon && !force) return
+    ripples[nextRipple].set(hit.x, hit.y, hit.z, values.time)
+    nextRipple = (nextRipple + 1) % RIPPLES
+    lastRippleAt = values.time
+    lastHit.copy(hit)
+  }
 
   const onPointer = (event: PointerEvent) => {
     const rect = element.getBoundingClientRect()
