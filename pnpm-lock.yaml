@@ -217,14 +217,14 @@ importers:
         specifier: 2.31.1
         version: 2.31.1
       '@philcon93/eslint-config-babel':
-        specifier: github:philcon93/dev-config#v0.1.4&path:packages/eslint-config-babel
-        version: https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/eslint-config-babel(@babel/core@8.1.9)(@babel/eslint-parser@8.1.8(@babel/core@8.1.9)(eslint@9.39.5(supports-color@7.2.0)))(@babel/preset-react@8.1.5(@babel/core@8.1.9))(@babel/preset-typescript@8.1.8(@babel/core@8.1.9))(eslint@9.39.5(supports-color@7.2.0))
+        specifier: github:philcon93/dev-config#v0.1.5&path:packages/eslint-config-babel
+        version: https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/eslint-config-babel(@babel/core@8.1.9)(@babel/eslint-parser@8.1.8(@babel/core@8.1.9)(eslint@9.39.5(supports-color@7.2.0)))(@babel/preset-react@8.1.5(@babel/core@8.1.9))(@babel/preset-typescript@8.1.8(@babel/core@8.1.9))(eslint@9.39.5(supports-color@7.2.0))
       '@philcon93/guardrails':
-        specifier: github:philcon93/dev-config#v0.1.4&path:packages/guardrails
-        version: https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/guardrails
+        specifier: github:philcon93/dev-config#v0.1.5&path:packages/guardrails
+        version: https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/guardrails
       '@philcon93/stylelint-config':
-        specifier: github:philcon93/dev-config#v0.1.4&path:packages/stylelint-config
-        version: https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/stylelint-config(stylelint@18.3.0)
+        specifier: github:philcon93/dev-config#v0.1.5&path:packages/stylelint-config
+        version: https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/stylelint-config(stylelint@18.3.0)
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
@@ -657,9 +657,9 @@ packages:
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@philcon93/eslint-config-babel@https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/eslint-config-babel':
-    resolution: {gitHosted: true, integrity: sha512-dQabGoXzWfFmDX6GIVnuGKsF6A/cun1WQQDSmMGYiKcg3wAoGDV/IB0PcD0W1eG/YLRweQOma0P6B/BPGGjvLg==, path: packages/eslint-config-babel, tarball: https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834}
-    version: 0.1.4
+  '@philcon93/eslint-config-babel@https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/eslint-config-babel':
+    resolution: {gitHosted: true, integrity: sha512-7hZ6kFrSXnUcfEXCeSmluK5pIp+YJda6VXNTOCx8Ij2h+mKZTseAsHdixqPuB4TERxQto3Uxj5dSIm/4jb1czQ==, path: packages/eslint-config-babel, tarball: https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423}
+    version: 0.1.5
     peerDependencies:
       '@babel/core': ^8
       '@babel/eslint-parser': ^8
@@ -667,14 +667,14 @@ packages:
       '@babel/preset-typescript': ^8
       eslint: ^9
 
-  '@philcon93/guardrails@https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/guardrails':
-    resolution: {gitHosted: true, integrity: sha512-dQabGoXzWfFmDX6GIVnuGKsF6A/cun1WQQDSmMGYiKcg3wAoGDV/IB0PcD0W1eG/YLRweQOma0P6B/BPGGjvLg==, path: packages/guardrails, tarball: https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834}
-    version: 0.1.4
+  '@philcon93/guardrails@https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/guardrails':
+    resolution: {gitHosted: true, integrity: sha512-7hZ6kFrSXnUcfEXCeSmluK5pIp+YJda6VXNTOCx8Ij2h+mKZTseAsHdixqPuB4TERxQto3Uxj5dSIm/4jb1czQ==, path: packages/guardrails, tarball: https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423}
+    version: 0.1.5
     hasBin: true
 
-  '@philcon93/stylelint-config@https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/stylelint-config':
-    resolution: {gitHosted: true, integrity: sha512-dQabGoXzWfFmDX6GIVnuGKsF6A/cun1WQQDSmMGYiKcg3wAoGDV/IB0PcD0W1eG/YLRweQOma0P6B/BPGGjvLg==, path: packages/stylelint-config, tarball: https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834}
-    version: 0.1.4
+  '@philcon93/stylelint-config@https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/stylelint-config':
+    resolution: {gitHosted: true, integrity: sha512-7hZ6kFrSXnUcfEXCeSmluK5pIp+YJda6VXNTOCx8Ij2h+mKZTseAsHdixqPuB4TERxQto3Uxj5dSIm/4jb1czQ==, path: packages/stylelint-config, tarball: https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423}
+    version: 0.1.5
     peerDependencies:
       stylelint: ^18
 
@@ -2930,7 +2930,7 @@ snapshots:
 
   '@oxc-project/types@0.163.0': {}
 
-  '@philcon93/eslint-config-babel@https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/eslint-config-babel(@babel/core@8.1.9)(@babel/eslint-parser@8.1.8(@babel/core@8.1.9)(eslint@9.39.5(supports-color@7.2.0)))(@babel/preset-react@8.1.5(@babel/core@8.1.9))(@babel/preset-typescript@8.1.8(@babel/core@8.1.9))(eslint@9.39.5(supports-color@7.2.0))':
+  '@philcon93/eslint-config-babel@https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/eslint-config-babel(@babel/core@8.1.9)(@babel/eslint-parser@8.1.8(@babel/core@8.1.9)(eslint@9.39.5(supports-color@7.2.0)))(@babel/preset-react@8.1.5(@babel/core@8.1.9))(@babel/preset-typescript@8.1.8(@babel/core@8.1.9))(eslint@9.39.5(supports-color@7.2.0))':
     dependencies:
       '@babel/core': 8.1.9
       '@babel/eslint-parser': 8.1.8(@babel/core@8.1.9)(eslint@9.39.5(supports-color@7.2.0))
@@ -2939,9 +2939,9 @@ snapshots:
       eslint: 9.39.5(supports-color@7.2.0)
       eslint-plugin-validate-jsx-nesting: 0.1.1(eslint@9.39.5(supports-color@7.2.0))
 
-  '@philcon93/guardrails@https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/guardrails': {}
+  '@philcon93/guardrails@https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/guardrails': {}
 
-  '@philcon93/stylelint-config@https://codeload.github.com/philcon93/dev-config/tar.gz/9aa85f3409ec76754abfe03964279686ffde7834#path:packages/stylelint-config(stylelint@18.3.0)':
+  '@philcon93/stylelint-config@https://codeload.github.com/philcon93/dev-config/tar.gz/d08f52ede4601d26d7d072ee4ea46634a0e1c423#path:packages/stylelint-config(stylelint@18.3.0)':
     dependencies:
       stylelint: 18.3.0
 
