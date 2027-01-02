@@ -1,0 +1,14 @@
+name: Manual preview
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, edited, closed]
+
+jobs:
+  preview:
+    permissions:
+      contents: write
+      statuses: read
+      pull-requests: write
+    uses: philcon93/dev-config/.github/workflows/manual-preview.yml@v0.1.6

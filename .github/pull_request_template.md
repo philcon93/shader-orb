@@ -1,3 +1,5 @@
+- [ ] Deploy latest commit to Vercel Preview
+
 ## Summary
 
 <!-- What changed and why. -->
